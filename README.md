@@ -61,10 +61,10 @@ sequenceDiagram
 
 | Part | State |
 |---|---|
-| Relay firmware | 0.2.0 in development: web editor, rendering, BLE pairing and delivery, OTA over HTTP |
-| Display firmware | 0.2.0 in development: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates through the relay over BLE (untested) |
-| Rendering and protocol libraries | 0.2.0 in development, tested on Linux and on the devices |
-| **Politburo** central management | **TODO.** Designed, not started. See below. |
+| Relay firmware | 1.0.0: web editor, rendering, BLE pairing and delivery, OTA over HTTP |
+| Display firmware | 1.0.0: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates through the relay over BLE (untested) |
+| Rendering and protocol libraries | 1.0.0, tested on Linux and on the devices |
+| **Politburo** central management | **TODO**, planned for 1.2 or 2.0. Designed, not started. See below. |
 | Private LoRa link between sites | Later. Design only. |
 
 Everything runs on one relay and one display on the developer's bench. It is not yet tested with many displays, on

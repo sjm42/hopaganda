@@ -71,7 +71,7 @@ export ESPFLASH_PORT=/dev/serial/by-id/…   # the relay
 ./monitor        # serial console; Ctrl+C to leave
 ```
 
-On the console, look for `Hopaganda 0.2.0`, 16 MB flash, 8 MB PSRAM and `Axum HTTP server listening on port 80`.
+On the console, look for `Hopaganda 1.0.0`, 16 MB flash, 8 MB PSRAM and `Axum HTTP server listening on port 80`.
 
 **First setup:**
 1. With no Wi-Fi saved, the relay opens an access point named `Hopaganda-<last six digits of its ID>`. The OLED shows
