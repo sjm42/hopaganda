@@ -12,7 +12,7 @@ Hopaganda uses two off-the-shelf Seeed Studio boards. No soldering or extra part
 |---|---|
 | Chip | ESP32-S3R8: dual-core 240 MHz, Wi-Fi and Bluetooth LE |
 | Memory | 16 MB flash, 8 MB PSRAM |
-| Used by Hopaganda | Wi-Fi, BLE, the 128 × 64 OLED for status and previews, the USER button, the LED |
+| Used by Hopaganda | Wi-Fi, BLE, the 128 × 64 OLED for status, the USER button, the LED |
 | Not used yet | The LR2021 LoRa radio (planned for remote sites), the Media HAT with camera and audio |
 | Power | USB-C, always on. The relay is the always-listening side of the BLE link. |
 | Console | Native USB on the same USB-C port (`/dev/ttyACM*` on Linux) |

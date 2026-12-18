@@ -32,13 +32,15 @@ done
 
 ## 3. Optional: your own logo
 
-The Guest Wi-Fi template can show a logo next to its heading when **Show logo** is ticked. The logo is compiled into
-the relay firmware. The relay draws the pictures, so the display needs nothing.
+The Guest Wi-Fi template can show a logo in its top-left corner, above the heading, when **Show logo** is ticked. The
+heading below it is left-aligned unless you choose center or right next to it. The logo is compiled into the relay
+firmware. The relay draws the pictures, so the display needs nothing.
 
 - Put a PNG at `hopaganda-render/branding/company-logo.png`, or point the `HOPAGANDA_LOGO` environment variable at
   one.
-- It is turned into black and white at half brightness and centred in a white 256 × 64 pixel box. A logo up to that
-  size is never scaled; only a larger one is reduced. A simple, high-contrast mark works best.
+- It is turned into black and white at half brightness and placed in a white 256 × 64 pixel box, flush left and
+  centred vertically. A logo up to that size is never scaled; only a larger one is reduced. A simple, high-contrast
+  mark works best.
 - `branding/` is ignored by Git, so a private logo stays out of the repositories.
 - If `branding/` did not exist before, run `cargo clean -p hopaganda-render` once in `hopaganda-relay`. Then rebuild
   and flash the relay.
@@ -120,9 +122,11 @@ cd /tmp/ota && python3 -m http.server 8000
 Both restart into the new version on trial. If it fails its self-check, they return to the previous version.
 
 **Displays through the relay**, without visiting them: on the relay's **Displays** tab, set the package URL to
-`http://<your machine>:8000/firmware-disp.hgfw` and tick **Offer to displays**. The relay downloads it into memory
-(again after each restart) and offers it at check-ins. A display takes only a newer version, so raise `version` in
-the display's `Cargo.toml` before building. The tab shows a progress bar per display, and the relay console logs each
+`http://<your machine>:8000/firmware-disp.hgfw` and tick **Update displays to this firmware**. The relay downloads it
+into memory (again after each restart) and offers it at check-ins. A display takes only a newer version. While developing, also
+tick **Force**: each display then takes any build other than the one it runs, so you need not raise `version` in the
+display's `Cargo.toml`. A display takes each build once and never one that failed its trial. Leave Force off in normal
+use. The tab shows a progress bar per display, and the relay console logs each
 transfer. This path is new and not yet tried on hardware.
 
 **Update the relay first** when both change, so that a display never meets an older relay than itself. A display can

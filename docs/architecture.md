@@ -23,7 +23,7 @@ flowchart TB
         mqtt["MQTT client (optional)"] --> store
         store --> render["Renderer<br/>(text → pixels → zlib)"]
         render --> ble["BLE peripheral"]
-        oled["OLED: status and preview"]
+        oled["OLED: status"]
     end
     subgraph display["Display (reTerminal E1002)"]
         central["BLE central"] --> frames[("Two frame slots in flash")]
