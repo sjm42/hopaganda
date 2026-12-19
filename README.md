@@ -61,21 +61,22 @@ sequenceDiagram
 
 | Part | State |
 |---|---|
-| Relay firmware | 1.0.0: web editor, rendering, BLE pairing and delivery, OTA over HTTP |
-| Display firmware | 1.0.0: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates through the relay over BLE |
-| Rendering and protocol libraries | 1.0.0, tested on Linux and on the devices |
-| **Politburo** central management | **TODO**, planned for 1.2 or 2.0. Designed, not started. See below. |
+| Relay firmware | 1.2: web editor, rendering, BLE pairing and delivery, OTA over HTTP, display settings and names, full backups |
+| Display firmware | 1.1: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates and settings through the relay over BLE |
+| Rendering and protocol libraries | 1.2, tested on Linux and on the devices |
+| **Politburo** central management | Design and implementation plan. The first managed release is unassigned. |
 | Private LoRa link between sites | Later. Design only. |
 
-Everything runs on one relay and one display on the developer's bench. It is not yet tested with many displays, on
+Everything runs on one relay and two displays on the developer's bench. It is not yet tested with many displays, on
 battery for long periods, or with sleep current measured.
 
-### Politburo (TODO)
+### Politburo
 
-Politburo will be an optional Rust service for larger sites. It will run on a Debian machine with an MQTT broker.
-From one place it will manage many relays and displays: shared content, approval of new devices, delivery history
-and an API for integrations, such as rotating the guest Wi-Fi password every night. **None of it exists yet.** A
-standalone relay does everything described above without it.
+Politburo is the planned optional Rust service for a Debian host and MQTT broker. The first pilot gives each
+manually commissioned relay one default for all of its locally paired signs. Operators can follow delivery to
+each sign. A relay admin can edit locally during an outage, and the central default returns when the relay
+reconciles with Politburo.
+[Pilot and implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
 
 ## Read more
 

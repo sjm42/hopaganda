@@ -102,8 +102,16 @@ From then on it checks in by itself.
 **Maintenance** gives the display Wi-Fi and its own web page, for settings and updates:
 - Hold **left + middle** for 3 s to enter it.
 - Without a saved network, the display opens a `Hopaganda-D-…` access point. Its password is shown on the panel.
-- Open `http://10.42.42.1/` there, set an admin token, then add your Wi-Fi.
+- Open `http://10.42.42.1/` there, set an admin token, then add your Wi-Fi. The panel's **Join** and **Open** QR
+  codes do both steps from a phone.
 - Leave with the left button, from the web page, or wait for the idle timeout.
+- **Enter maintenance** on the relay's Displays tab asks a display to enter it at its next check-in; press green on
+  the display to check in now. While it is in maintenance the list links to its page.
+
+Settings shared by all displays (Wi-Fi networks, admin token, check-in intervals and more) are set once on the relay
+under **Settings → Display defaults** and reach each display at its next check-in. A display's own value for a
+setting wins; its page marks which values follow the relay. A display named on the relay shows that name on its
+page.
 
 ## 7. Updates over the network
 
@@ -127,7 +135,8 @@ into memory (again after each restart) and offers it at check-ins. A display tak
 tick **Force**: each display then takes any build other than the one it runs, so you need not raise `version` in the
 display's `Cargo.toml`. A display takes each build once and never one that failed its trial. Leave Force off in normal
 use. The tab shows a progress bar per display, and the relay console logs each
-transfer. This path is new and not yet tried on hardware.
+transfer. A close-range bench update transferred 1.33 MB in 213 s and the new image confirmed at its first
+check-in. [Hardware evidence](https://github.com/sjm42/hopaganda-display/blob/master/docs/hardware-e1002.md#observed-on-hardware)
 
 **Update the relay first** when both change, so that a display never meets an older relay than itself. A display can
 always be updated from maintenance, even when it cannot reach its relay.

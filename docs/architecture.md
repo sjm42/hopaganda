@@ -53,22 +53,23 @@ flowchart LR
   NTP directly.
 - One relay is designed for up to 64 displays, typically about a dozen. Larger numbers are not yet measured.
 
-### Managed: many relays, central control (TODO)
+### Managed: many relays, central control (planned)
 
 ```mermaid
 flowchart LR
-    integ(["Integrations<br/>e.g. nightly password rotation"]) --> pb["Politburo<br/>(TODO)"]
+    integ(["Integrations<br/>e.g. nightly password rotation"]) --> pb["Politburo"]
     pb --> broker[("MQTT broker")]
     broker --> r1["Relay, site A"] & r2["Relay, site B"]
     r1 -. BLE .-> a1["Displays"]
     r2 -. BLE .-> b1["Displays"]
 ```
 
-- Politburo owns the content and the device approvals. It publishes the desired state of each display through an
-  MQTT broker.
+- Politburo publishes one default per relay through MQTT. All signs paired with that relay inherit its default.
 - Relays connect out to the broker. Nothing connects in to a relay.
-- A managed relay that loses the broker keeps serving the last content it got.
-- **Not implemented yet.** The relay's optional MQTT input exists, but the Politburo service does not.
+- A managed relay that loses Politburo serves its cached default or an admin's temporary local edit. It restores
+  the central default after a fresh synchronization. Signs receive the restored content on subsequent check-ins.
+- The first pilot needs a managed relay mode and per-sign delivery reports. The existing MQTT input accepts
+  standalone relay defaults and assigns local revisions. [Politburo implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
 
 ### Remote sites over LoRa (later)
 
@@ -96,7 +97,9 @@ bridge relay to remote relays out of Wi-Fi range. Design only.
   token, over plain HTTP. Use them on a trusted network.
 - **Firmware updates.** Updates come over HTTP from a URL that you give, or, for displays, from their bound relay
   over the encrypted BLE link. Images are checked, but not signed.
-- **Backups.** A relay backup contains secrets, including the guest Wi-Fi password. Store it privately.
+- **Backups.** A relay backup contains secrets: the guest Wi-Fi password, the Wi-Fi networks it gives displays and
+  the BLE bond keys of its displays. Store it privately. Restored on a replacement board, it takes over the old
+  relay's identity, so displays carry on without pairing again.
 
 ## Updating firmware
 
@@ -106,5 +109,5 @@ bridge relay to remote relays out of Wi-Fi range. Design only.
   after restart.
 - **Display over BLE through the relay:** give the relay a URL to the display's firmware package and tick *Offer to
   displays*. The relay keeps the package in memory; each display takes it at a check-in, installs it, restarts without
-  redrawing and confirms it by reaching the relay again. New and not yet tried on hardware; see the
-  [design](https://github.com/sjm42/hopaganda-proto/blob/master/development/display-ota.md).
+  redrawing and confirms it by reaching the relay again. A close-range bench transfer and first check-in succeeded.
+  [Design and measurements](https://github.com/sjm42/hopaganda-proto/blob/master/development/display-ota.md)
