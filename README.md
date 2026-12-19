@@ -72,10 +72,9 @@ battery for long periods, or with sleep current measured.
 
 ### Politburo
 
-Politburo is the planned optional Rust service for a Debian host and MQTT broker. The first pilot gives each
-manually commissioned relay one default for all of its locally paired signs. Operators can follow delivery to
-each sign. A relay admin can edit locally during an outage, and the central default returns when the relay
-reconciles with Politburo.
+Politburo is the planned optional Rust service for a Debian host and shared MQTT broker. Relays use HTTPS to enroll
+and upload their backups. In managed mode, Politburo gives each relay one default and one display policy, and tracks
+delivery to each approved sign. Relays keep serving cached central state during outages.
 [Pilot and implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
 
 ## Read more

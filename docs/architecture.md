@@ -65,9 +65,12 @@ flowchart LR
 ```
 
 - Politburo publishes one default per relay through MQTT. All signs paired with that relay inherit its default.
-- Relays connect out to the broker. Nothing connects in to a relay.
-- A managed relay that loses Politburo serves its cached default or an admin's temporary local edit. It restores
-  the central default after a fresh synchronization. Signs receive the restored content on subsequent check-ins.
+- Relays connect outbound to the broker and to the device HTTPS service. HTTPS handles enrollment and automatic
+  backup uploads. The broker carries managed content, settings and status.
+- A managed relay that loses central connectivity serves its last cached settings and content. The green button
+  still asks the relay to check in immediately. Managed edits and approvals remain central.
+- The despot can review missing signs, delivery and firmware versions by site. Relay backups can be kept centrally
+  for retrieval. The relay's own admin page performs the restore.
 - The first pilot needs a managed relay mode and per-sign delivery reports. The existing MQTT input accepts
   standalone relay defaults and assigns local revisions. [Politburo implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
 
