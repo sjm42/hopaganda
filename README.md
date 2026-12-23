@@ -29,7 +29,7 @@ flowchart LR
     d1 -- "📱 scan the QR code" --> guest(["Guest joins Wi-Fi"])
 ```
 
-**Current release: 2.2.0** · Rust on ESP-IDF and Linux · MIT licensed
+**Current release: 2.3.0** · Rust on ESP-IDF and Linux · MIT licensed
 
 ## Hardware
 
@@ -76,7 +76,8 @@ Relays that talk over LoRa also need a LoRa antenna each. [More about the hardwa
   WPA-Enterprise, fixed addresses, and time zones by name.
 - **Full backup and restore,** also onto replacement hardware, without pairing the displays again.
 - **LoRa, off by default:** a bridge serves up to 8 remote relays with content, settings, display approvals and backups.
-- **OLED** for status, pairing codes and update progress.
+  BOOT measures the signal in both directions.
+- **OLED** for status, pairing codes, LoRa signal and update progress.
 
 ### Display
 
@@ -121,10 +122,10 @@ Relays that talk over LoRa also need a LoRa antenna each. [More about the hardwa
 
 | Part | Version | Runs on |
 |---|---|---|
-| [Relay firmware](https://github.com/sjm42/hopaganda-relay) | 2.2.0 | Seeed Wio-LR2021 Dev Kit |
+| [Relay firmware](https://github.com/sjm42/hopaganda-relay) | 2.3.0 | Seeed Wio-LR2021 Dev Kit |
 | [Display firmware](https://github.com/sjm42/hopaganda-display) | 2.2.0 | Seeed reTerminal E1002 |
-| [Politburo](https://github.com/sjm42/hopaganda-politburo) | 2.2.0 | Debian with the RMQTT broker |
-| [Protocol](https://github.com/sjm42/hopaganda-proto) | 2.2.0 | Relay, display, Linux |
+| [Politburo](https://github.com/sjm42/hopaganda-politburo) | 2.3.0 | Debian with the RMQTT broker |
+| [Protocol](https://github.com/sjm42/hopaganda-proto) | 2.3.0 | Relay, display, Linux |
 | [Renderer](https://github.com/sjm42/hopaganda-render) | 1.3.1 | Relay, display, Linux |
 
 In use at small scale: a few relays, one of them over LoRa, and a few displays. Not yet tested with many displays per
