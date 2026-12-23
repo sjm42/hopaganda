@@ -4,98 +4,125 @@
 
 Hopaganda puts short announcements and guest Wi-Fi details on battery-powered e-paper signs.
 
-1. Type the message, or the guest network name and password, once into a small **relay** on your network.
-2. The relay draws the picture itself, including a QR code that phones can scan to join the Wi-Fi.
-3. Each **display** picks up the new picture over Bluetooth Low Energy the next time it wakes.
+1. Type the message, or the guest network name and password, once.
+2. A small **relay** on site draws the picture, with a QR code that phones can scan to join the Wi-Fi.
+3. Each **display** picks up the new picture over Bluetooth Low Energy at its next check-in.
 
-No cloud service, account or server is needed.
+One relay and its displays work on their own: no cloud service, account or server. For many sites, the optional
+**Politburo** service manages all relays and displays from one web page.
 
 ```mermaid
 flowchart LR
     you(["You, in a web browser"]) -- "message or guest Wi-Fi" --> relay["Relay<br/>Wio-LR2021"]
-    relay -. "BLE, when the display wakes" .-> d1["Display<br/>reTerminal E1002"]
-    relay -.-> d2["Display"]
-    relay -.-> d3["Display"]
+    you -. "many sites" .-> pb["Politburo<br/>(optional)"]
+    pb -- "MQTT + HTTPS" --> relay
+    relay -- "BLE" --> d1["Display<br/>reTerminal E1002"]
+    relay -- "BLE" --> d2["Display"]
+    relay -. "LoRa, no network needed" .-> remote["Remote relay"]
+    remote -- "BLE" --> d3["Display"]
     d1 -- "📱 scan the QR code" --> guest(["Guest joins Wi-Fi"])
 ```
 
-All firmware is written in Rust on ESP-IDF, and everything is MIT licensed.
+**Current release: 2.2.0** · Rust on ESP-IDF and Linux · MIT licensed
 
-## What it looks like in use
+## Features
 
-- **Write once, show everywhere.** The relay's web page has five templates:
-  - plain text;
-  - announcement;
-  - guest Wi-Fi with a QR code;
-  - text with a QR code;
-  - an information list.
+### The whole system
 
-  Markup gives headings, **bold**, *italic*, centred lines and the panel's colours. **Preview** shows the exact
-  pixels before you send anything.
-- **Signs sleep.** A display wakes on a timer: every 30 minutes on battery, every minute on USB, both adjustable. It
-  asks the relay whether anything changed, and redraws only when it did. A full colour refresh takes about half a
-  minute.
-- **Works offline.** If the relay is away, displays keep showing their last picture. They catch up when it is back.
-- **Pairing with a code.** A new display shows a six-digit code, which you type into the relay's Displays tab. From
-  then on the two talk only to each other, encrypted.
+- **Write once, show everywhere.** Five templates, an exact preview, and a QR code that joins guests to the Wi-Fi.
+- **Grows with you.** One relay alone, many relays under Politburo, or remote relays over LoRa where there is no
+  network.
+- **Works offline.** Displays keep their picture without power or relay. Relays keep serving the last content and
+  settings when the network or Politburo is away.
+- **Paired by code.** Displays and LoRa relays show a six-digit code that you type in. Nothing joins by itself.
+- **Encrypted links.** BLE with bonded pairing, TLS to Politburo with a pinned certificate, and encrypted LoRa.
+- **Updates over the air.** For relays and displays, checked by SHA-256 and rolled back if the new version fails.
+- **Real delivery status.** You see what is on each panel, not just what was sent.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant R as Relay
-    participant D as Display
-    B->>R: Save message
-    R-->>B: Saved (revision 7)
-    Note over D: asleep…
-    D->>R: Hello (wakes on timer)
-    R-->>D: Welcome + current time
-    D->>R: Sync
-    R-->>D: Offer revision 7
-    D->>R: Fetch chunks
-    R-->>D: Compressed picture
-    Note over D: disconnects, refreshes the panel
-    D->>R: Next Hello reports revision 7 applied
-```
+### Relay
 
-## Status
+- **Web page and REST API** for content, displays, settings and maintenance. MQTT input is optional.
+- **Draws the pictures itself** and serves up to 64 displays, four at a time.
+- **Looks after its displays:** gives them content, time, settings, names and firmware.
+- **Easy to set up:** its own access point for the first visit, several Wi-Fi networks in order of priority,
+  WPA-Enterprise, fixed addresses, and time zones by name.
+- **Full backup and restore,** also onto replacement hardware, without pairing the displays again.
+- **LoRa, off by default:** a bridge serves up to 8 remote relays with content, settings, display approvals and backups.
+- **OLED** for status, pairing codes and update progress.
 
-| Part | State |
-|---|---|
-| Relay firmware | 1.2: web editor, rendering, BLE pairing and delivery, OTA over HTTP, display settings and names, full backups |
-| Display firmware | 1.1: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates and settings through the relay over BLE |
-| Rendering and protocol libraries | 1.2, tested on Linux and on the devices |
-| **Politburo** central management | Design and implementation plan. The first managed release is unassigned. |
-| Private LoRa link between sites | Experimental in the relay, off by default. |
+### Display
 
-Everything runs on one relay and two displays on the developer's bench. It is not yet tested with many displays, on
-battery for long periods, or with sleep current measured.
+- **Six-colour 7.3" e-paper,** 800 × 480. It redraws only when something changed, and once a night to keep the panel
+  healthy.
+- **Sleeps on battery** and checks in about every 30 minutes. **On USB it stays awake** and checks in every one to three
+  minutes. Both are adjustable.
+- **Two checked picture slots in flash,** so a broken transfer never harms the picture it has.
+- **Reports its state:** charge, charging, since when it runs on battery, signal both ways, firmware and what it shows.
+- **Three buttons:** check in now, redraw, diagnostics, maintenance, factory reset.
+- **Maintenance mode** with temporary Wi-Fi and a web page, reached by scanning two QR codes.
+- **Gets settings and firmware from its relay.** Interrupted updates resume, and a low battery postpones them.
 
 ### Politburo
 
-Politburo is the planned optional Rust service for a Debian host and shared MQTT broker. Relays use HTTPS to enroll
-and upload their backups. In managed mode, Politburo gives each relay one default and one display policy, and tracks
-delivery to each approved sign. Relays keep serving cached central state during outages.
-[Pilot and implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
+- **One approval** enrolls a relay with its displays and the remote relays behind it.
+- **Pair displays from the browser:** type the code from the sign, and it is paired, named and approved.
+- **Content library** with versions and previews. Each relay gets one default for all its displays.
+- **Central settings** for relays and displays, checked before they are sent.
+- **Fleet page by site:** who is online, what is delivered, firmware, battery and missing signs. It updates itself.
+- **Firmware rollout:** assign a version or follow the latest. A bridge is updated before its remote relays, which fetch
+  theirs over a **Service Wi-Fi**, such as a phone's hotspot.
+- **Automatic relay backups,** kept for 30 days by default.
+- **Revoke a lost relay** at once.
+
+### Libraries and tools
+
+- **One renderer** for relay, preview and Linux, with identical pixels: bold, italic, colours, centring, and Latin,
+  Greek and Cyrillic text.
+- **Documented protocol** with test vectors, as a `no_std` Rust library.
+- **`hopg-cli`** encodes and publishes content, packs display firmware and moves relay storage.
+
+### Not yet
+
+- The monochrome reTerminal E1001 is recognised but not driven.
+- Firmware images are checked but not signed.
+- The web pages of relays and displays use plain HTTP with an admin token. Use them on a trusted network.
+- All displays of a relay show the same content.
+- Battery life has not been measured.
+
+## Status
+
+| Part | Version | Runs on |
+|---|---|---|
+| [Relay firmware](https://github.com/sjm42/hopaganda-relay) | 2.2.0 | Seeed Wio-LR2021 Dev Kit |
+| [Display firmware](https://github.com/sjm42/hopaganda-display) | 2.2.0 | Seeed reTerminal E1002 |
+| [Politburo](https://github.com/sjm42/hopaganda-politburo) | 2.2.0 | Debian with the RMQTT broker |
+| [Protocol](https://github.com/sjm42/hopaganda-proto) | 2.2.0 | Relay, display, Linux |
+| [Renderer](https://github.com/sjm42/hopaganda-render) | 1.3.1 | Relay, display, Linux |
+
+In use at small scale: a few relays, one of them over LoRa, and a few displays. Not yet tested with many displays per
+relay. When updating, go in this order: Politburo, relays (a bridge before its remote relays), displays.
 
 ## Read more
 
 | Document | For |
 |---|---|
-| [Architecture and deployment options](docs/architecture.md) | How the pieces fit, standalone vs. managed, what travels where |
+| [Architecture and deployment options](docs/architecture.md) | How the pieces fit, standalone and managed, what travels where |
+| [How it works, in diagrams](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/flows.md) | Pairing, enrollment, LoRa, content, firmware updates and backups, step by step |
 | [Hardware](docs/hardware.md) | The boards to buy, what is used on them, backups before flashing |
 | [Building and installing the firmware](docs/firmware.md) | Toolchain, building, first USB flash, setup, pairing, updates |
+| [Installing Politburo](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/install-debian.md) and [operating it](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/operator.md) | Central management |
 
 ## Repositories
 
-Clone them side by side; the firmware builds use the libraries by relative path.
+Clone them side by side; the builds use the libraries by relative path.
 
 | Repository | What it holds |
 |---|---|
 | **hopaganda** (this one) | Introduction and guides |
-| [hopaganda-relay](https://github.com/sjm42/hopaganda-relay) | Relay firmware: web editor, storage, rendering, BLE peripheral |
+| [hopaganda-relay](https://github.com/sjm42/hopaganda-relay) | Relay firmware: web page, storage, rendering, BLE, LoRa |
 | [hopaganda-display](https://github.com/sjm42/hopaganda-display) | Display firmware: sleep, BLE check-in, panel driver, maintenance page |
-| [hopaganda-render](https://github.com/sjm42/hopaganda-render) | Layout, fonts, QR codes and Linux previews, shared by both |
-| [hopaganda-proto](https://github.com/sjm42/hopaganda-proto) | Message formats, the BLE link contract, the `hopg-cli` tool, design documents and milestones |
-| [hopaganda-politburo](https://github.com/sjm42/hopaganda-politburo) | Central management service (TODO, design only) |
+| [hopaganda-politburo](https://github.com/sjm42/hopaganda-politburo) | Central management service |
+| [hopaganda-render](https://github.com/sjm42/hopaganda-render) | Layout, fonts, QR codes and Linux previews |
+| [hopaganda-proto](https://github.com/sjm42/hopaganda-proto) | Message formats, the BLE link contract, `hopg-cli`, design documents and milestones |
 
 [MIT license](LICENSE)

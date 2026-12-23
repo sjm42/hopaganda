@@ -71,7 +71,7 @@ export ESPFLASH_PORT=/dev/serial/by-id/…   # the relay
 ./monitor        # serial console; Ctrl+C to leave
 ```
 
-On the console, look for `Hopaganda 1.0.0`, 16 MB flash, 8 MB PSRAM and `Axum HTTP server listening on port 80`.
+On the console, look for `Hopaganda` with its version, 16 MB flash, 8 MB PSRAM and `Axum HTTP server listening on port 80`.
 
 **First setup:**
 1. With no Wi-Fi saved, the relay opens an access point named `Hopaganda-<last six digits of its ID>`. The OLED shows
@@ -130,8 +130,8 @@ cd /tmp/ota && python3 -m http.server 8000
 Both restart into the new version on trial. If it fails its self-check, they return to the previous version.
 
 **Displays through the relay**, without visiting them: on the relay's **Displays** tab, set the package URL to
-`http://<your machine>:8000/firmware-disp.hgfw` and tick **Update displays to this firmware**. The relay downloads it
-into memory (again after each restart) and offers it at check-ins. A display takes only a newer version. While developing, also
+`http://<your machine>:8000/firmware-disp.hgfw` and tick **Update displays to this firmware**. The relay downloads it,
+keeps it in flash and offers it at check-ins. A display takes only a newer version. While developing, also
 tick **Force**: each display then takes any build other than the one it runs, so you need not raise `version` in the
 display's `Cargo.toml`. A display takes each build once and never one that failed its trial. Leave Force off in normal
 use. The tab shows a progress bar per display, and the relay console logs each
