@@ -74,10 +74,10 @@ flowchart LR
 - The first pilot needs a managed relay mode and per-sign delivery reports. The existing MQTT input accepts
   standalone relay defaults and assigns local revisions. [Politburo implementation plan](https://github.com/sjm42/hopaganda-politburo/blob/master/docs/implementation-plan.md)
 
-### Remote sites over LoRa (later)
+### Remote sites over LoRa (experimental)
 
-The Wio-LR2021 also has a LoRa radio. A later version may forward the small content messages, never pictures, from a
-bridge relay to remote relays out of Wi-Fi range. Design only.
+The Wio-LR2021 also has a LoRa radio. With it a bridge relay sends its content, never pictures, to up to 8
+remote relays out of Wi-Fi range, encrypted. It is off by default and needs a LoRa antenna on each relay.
 
 ## What happens when content changes
 

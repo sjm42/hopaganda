@@ -65,7 +65,7 @@ sequenceDiagram
 | Display firmware | 1.1: panel, sleep, pairing, delivery, maintenance web page, OTA over HTTP, updates and settings through the relay over BLE |
 | Rendering and protocol libraries | 1.2, tested on Linux and on the devices |
 | **Politburo** central management | Design and implementation plan. The first managed release is unassigned. |
-| Private LoRa link between sites | Later. Design only. |
+| Private LoRa link between sites | Experimental in the relay, off by default. |
 
 Everything runs on one relay and two displays on the developer's bench. It is not yet tested with many displays, on
 battery for long periods, or with sleep current measured.
