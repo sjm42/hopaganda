@@ -11,6 +11,12 @@ Hopaganda puts short announcements and guest Wi-Fi details on battery-powered e-
 One relay and its displays work on their own: no cloud service, account or server. For many sites, the optional
 **Politburo** service manages all relays and displays from one web page.
 
+<p>
+<img src="images/sign-wifi.png" alt="Sign with a guest network's name, password and QR code" width="32%">
+<img src="images/sign-announcement.png" alt="Sign with an announcement about a fire drill" width="32%">
+<img src="images/sign-information.png" alt="Sign with opening hours, lunch and reception" width="32%">
+</p>
+
 ```mermaid
 flowchart LR
     you(["You, in a web browser"]) -- "message or guest Wi-Fi" --> relay["Relay<br/>Wio-LR2021"]
@@ -24,6 +30,28 @@ flowchart LR
 ```
 
 **Current release: 2.2.0** · Rust on ESP-IDF and Linux · MIT licensed
+
+## Hardware
+
+Two ready-made boards from Seeed Studio, no soldering.
+
+| Relay: Wio-LR2021 Dev Kit | Display: reTerminal E1002 |
+|---|---|
+| <img src="images/wio-lr2021-dev-kit.jpg" alt="Wio-LR2021 Dev Kit with its Media HAT" width="400"> | <img src="images/reterminal-e1002.jpg" alt="reTerminal E1002 with its factory screen" width="400"> |
+| ESP32-S3 with Wi-Fi, BLE, LoRa and a small OLED. USB-C power. The Media HAT on the right is not needed. | ESP32-S3 with a 7.3" six-colour e-paper panel, battery and three buttons. |
+| [Product page](https://www.seeedstudio.com/Wio-LR2021-Dev-Kit-p-7040.html) · [Wiki](https://wiki.seeedstudio.com/wio_lr2021_dev_kit_getting_started/) | [Product page](https://www.seeedstudio.com/reTerminal-E1002-p-6533.html) · [Wiki](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1002/) |
+
+Relays that talk over LoRa also need a LoRa antenna each. [More about the hardware](docs/hardware.md)
+
+<sub>Photos: Seeed Studio, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), scaled down.
+[Picture credits](images/README.md)</sub>
+
+## What it looks like
+
+| The relay's own page | Politburo |
+|---|---|
+| <img src="images/relay-content.png" alt="Relay page: guest Wi-Fi form with a preview of the sign" width="400"> | <img src="images/politburo-fleet.png" alt="Politburo's Fleet page with four relays on two sites" width="400"> |
+| Fill in the form and see the exact picture. | All relays by site, and what their signs show. Names are made up. |
 
 ## Features
 
@@ -125,4 +153,4 @@ Clone them side by side; the builds use the libraries by relative path.
 | [hopaganda-render](https://github.com/sjm42/hopaganda-render) | Layout, fonts, QR codes and Linux previews |
 | [hopaganda-proto](https://github.com/sjm42/hopaganda-proto) | Message formats, the BLE link contract, `hopg-cli`, design documents and milestones |
 
-[MIT license](LICENSE)
+[MIT license](LICENSE), except for the [hardware photos](images/README.md)
